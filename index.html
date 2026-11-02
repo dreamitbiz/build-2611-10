@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>주간업무보고 자동 생성 — 업무일지 취합과 지난주 대비 분석</title>
+<meta name="description" content="팀원별 금주·차주 업무일지와 지난주 주간업무보고서를 올리면 업무별로 신규·계속·완료·지연을 구분하고, 비슷한 업무를 통합하고, 일정 변경과 주요 이슈를 모아 팀장 보고용 주간업무보고서 초안을 만듭니다. 파일은 브라우저 안에서만 처리합니다.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://aebonlee.github.io/build-2611-10/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="생성형 AI 업무자동화 전문가과정 · 2차수">
+<meta property="og:url" content="https://aebonlee.github.io/build-2611-10/">
+<meta property="og:title" content="주간업무보고 자동 생성 — 생성형 AI 업무자동화 전문가과정 2차수">
+<meta property="og:description" content="업무일지와 지난주 보고서를 올리면 신규·계속·완료·지연 구분, 일정 변경, 주요 이슈, 보고서 초안까지 만듭니다.">
+<meta property="og:image" content="https://aebonlee.github.io/build-2611-10/og-index.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+
+<nav class="topnav" aria-label="주요 메뉴">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="index.html">주간업무보고 자동 생성 <small>build-2611-10 · 기획 김수준</small></a>
+    <ul class="topnav-links">
+      <li><a href="#s-data">자료</a></li>
+      <li><a href="#s-result">분석</a></li>
+      <li><a href="#s-out">보고서</a></li>
+      <li><a href="guide.html">사용법</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">생성형 AI 업무자동화 전문가과정 · 2차수 · 프로젝트 10</div>
+  <h1>주간업무보고 자동 생성</h1>
+  <p>팀원별 <b>금주·차주 업무일지</b>와 <b>지난주 주간업무보고서</b>를 올리면
+     업무마다 지난주와 비교해 <b>신규·계속·완료·지연</b>을 나누고, 비슷한 업무는 하나로 묶고,
+     일정 변경과 주요 이슈를 모아 <b>팀장 보고용 초안</b>을 만듭니다.
+     규칙으로 동작해 API 키가 없어도 됩니다.</p>
+</div></header>
+
+<main><div class="wrap">
+
+<section id="s-data" class="card">
+  <h2 style="margin-top:0">1. 자료를 올리세요</h2>
+  <p class="sub">엑셀(.xlsx·.csv) 표 또는 엑셀에서 복사한 표를 붙여 넣습니다.
+     열은 <code>구분(금주/차주)</code> · <code>팀원</code> · <code>업무명</code> · <code>추진현황</code> · <code>일정/기한</code> · <code>상태</code> · <code>이슈</code>입니다.
+     파일은 서버로 올라가지 않습니다. 브라우저 안에서만 처리합니다.</p>
+  <div class="two">
+    <div class="pane">
+      <h3>이번 주 업무일지 <small>(팀원별 파일 여러 개 가능)</small></h3>
+      <label class="drop" id="drop-cur">
+        <input type="file" id="file-cur" accept=".xlsx,.xls,.csv" multiple>
+        <b>업무일지 파일을 끌어다 놓거나 눌러서 고르세요</b>
+        <span>「지난주」 이름의 시트가 함께 있으면 지난주 보고서로 읽습니다</span>
+      </label>
+      <textarea id="text-cur" rows="5" placeholder="또는 표를 붙여 넣으세요 (첫 줄은 머리글: 구분, 팀원, 업무명, 추진현황, 일정/기한, 상태, 이슈)"></textarea>
+      <div class="btnrow"><button class="btn" id="add-cur">붙여 넣은 표 추가</button></div>
+      <ul class="filelist" id="list-cur"></ul>
+    </div>
+    <div class="pane">
+      <h3>지난주 주간업무보고서 <small>(같은 양식)</small></h3>
+      <label class="drop" id="drop-last">
+        <input type="file" id="file-last" accept=".xlsx,.xls,.csv,.json">
+        <b>지난주 보고서를 끌어다 놓거나 눌러서 고르세요</b>
+        <span>이 도구가 내보낸 엑셀·JSON 도 그대로 읽습니다</span>
+      </label>
+      <textarea id="text-last" rows="5" placeholder="또는 지난주 보고서 표를 붙여 넣으세요"></textarea>
+      <div class="btnrow">
+        <button class="btn" id="add-last">붙여 넣은 표 추가</button>
+        <button class="btn" id="load-saved" hidden>저장해 둔 지난주 불러오기</button>
+      </div>
+      <ul class="filelist" id="list-last"></ul>
+    </div>
+  </div>
+  <div class="ctrl" style="margin-top:16px">
+    <label>기준일 <input type="date" id="ref"></label>
+    <span class="sub">기한이 기준일보다 앞서고 끝나지 않은 업무를 「기한 경과」로 봅니다. 기본은 이번 주 금요일입니다.</span>
+  </div>
+  <div class="btnrow">
+    <button class="btn primary" id="btn-build">보고서 만들기</button>
+    <button class="btn primary" id="btn-sample">예제로 해보기</button>
+    <button class="btn" id="btn-template">빈 양식 내려받기</button>
+    <button class="btn" id="btn-sample-file">예제 엑셀 받기</button>
+    <button class="btn" id="btn-reset">자료 모두 비우기</button>
+  </div>
+  <div id="data-status"></div>
+</section>
+
+<section id="s-result" class="card" hidden>
+  <h2 style="margin-top:0">2. 지난주 대비 분석</h2>
+  <div id="stats"></div>
+  <h3>업무별 추진현황</h3>
+  <p class="sub"><span class="calc-b">자동</span> 구분은 지난주 보고서와 비교해 판정한 값입니다.
+     <span class="calc-b">통합</span> 은 비슷한 업무명을 하나로 묶은 줄입니다.
+     날짜 뒤 <b>*</b> 는 연도가 없어 기준일 연도로 보충한 값입니다.</p>
+  <div class="ctrl" id="filter"></div>
+  <div class="tablewrap" id="rows"></div>
+  <div class="grid2">
+    <div><h3>일정 변경</h3><div id="changes"></div></div>
+    <div><h3>주요 이슈</h3><div id="issues"></div></div>
+  </div>
+  <h3>지난주에 있었는데 이번 주 일지에 없는 업무</h3>
+  <div id="missing"></div>
+  <h3>차주 계획</h3>
+  <div class="tablewrap" id="plan"></div>
+</section>
+
+<section id="s-out" class="card" hidden>
+  <h2 style="margin-top:0">3. 팀장 보고용 초안</h2>
+  <div class="ctrl"><label>팀 이름(선택) <input type="text" id="team" placeholder="예: 경영지원팀"></label></div>
+  <div id="draft" class="draftbox"></div>
+
+  <details class="ai" id="ai-box">
+    <summary>AI 로 요약 문장 다듬기 (선택)</summary>
+    <p class="sub">규칙으로 만든 요약을 보고서 문체로 다듬습니다. 숫자·날짜·업무명은 바꾸지 않도록 요청합니다.
+       키는 이 브라우저에만 저장됩니다. 보내기 전에 한 번 더 묻습니다.</p>
+    <div class="form">
+      <label>제공자
+        <select id="ai-provider">
+          <option value="openai">OpenAI (gpt-4o-mini)</option>
+          <option value="anthropic">Anthropic (claude-haiku-5-5)</option>
+        </select></label>
+      <label class="wide">API 키 <input type="password" id="ai-key" autocomplete="off" placeholder="sk-..."></label>
+    </div>
+    <div class="btnrow">
+      <button class="btn" id="ai-run">AI 로 다듬기</button>
+      <button class="btn" id="ai-forget">저장된 키 지우기</button>
+    </div>
+    <div id="ai-out"></div>
+  </details>
+
+  <div class="btnrow">
+    <button class="btn primary" id="btn-print">인쇄하기</button>
+    <button class="btn" id="btn-html">인쇄용 HTML 저장</button>
+    <button class="btn green" id="btn-export">엑셀로 내보내기</button>
+  </div>
+  <h3>다음 주를 위해 저장</h3>
+  <p class="sub">이번 주 결과를 다음 주의 「지난주 보고서」로 남깁니다. 브라우저 저장소 또는 JSON 파일로 저장합니다.
+     내보낸 엑셀의 「다음주_지난주용」 시트도 다음 주에 그대로 올릴 수 있습니다.</p>
+  <div class="btnrow">
+    <button class="btn" id="btn-save">이 브라우저에 저장</button>
+    <button class="btn" id="btn-json">JSON 파일로 저장</button>
+  </div>
+  <div id="save-status"></div>
+</section>
+
+</div></main>
+
+<footer><div class="wrap">
+  생성형 AI 업무자동화 전문가과정 2차수 · 프로젝트 10 · 기획 김수준 ·
+  예제 데이터는 실제 사내 데이터가 아닙니다.
+</div></footer>
+
+<iframe id="print-frame" title="인쇄용" hidden></iframe>
+<script src="lib/xlsx.full.min.js"></script>
+<script src="js/report.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

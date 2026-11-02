@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>사용법 — 주간업무보고 자동 생성</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<nav class="topnav" aria-label="주요 메뉴">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="index.html">주간업무보고 자동 생성 <small>build-2611-10 · 기획 김수준</small></a>
+    <ul class="topnav-links">
+      <li><a href="index.html">보고서 만들기</a></li>
+      <li><a href="guide.html" class="active" aria-current="page">사용법</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">사용법</div>
+  <h1>업무일지와 지난주 보고서만 있으면 됩니다</h1>
+  <p>표 두 개를 올리면 지난주와 비교한 주간업무보고 초안이 나옵니다. 모든 처리는 이 브라우저 안에서 끝나고 파일은 어디로도 올라가지 않습니다.</p>
+</div></header>
+<main><div class="wrap">
+<div class="card">
+  <h2 style="margin-top:0">1. 표 양식</h2>
+  <div class="tablewrap"><table>
+    <thead><tr><th>열</th><th>뜻</th><th>다른 이름도 읽습니다</th></tr></thead>
+    <tbody>
+      <tr><td>구분</td><td>금주(이번 주 실적) 또는 차주(다음 주 계획)</td><td>이번 주 · 다음 주 · 실적 · 계획</td></tr>
+      <tr><td>팀원</td><td>담당자 이름</td><td>담당자 · 이름 · 작성자</td></tr>
+      <tr><td>업무명</td><td>업무 이름</td><td>업무 · 과제 · 항목</td></tr>
+      <tr><td>추진현황</td><td>한 일 또는 할 일</td><td>진행현황 · 추진내용 · 실적 · 내용</td></tr>
+      <tr><td>일정/기한</td><td>마감일. <code>11/13</code> 처럼 연도 없이 써도 됩니다</td><td>일정 · 기한 · 마감일 · 완료예정일</td></tr>
+      <tr><td>상태</td><td>진행중 · 완료 · 지연 · 보류</td><td>진행상태 · 진척</td></tr>
+      <tr><td>이슈</td><td>문제점·특이사항</td><td>특이사항 · 문제점 · 비고</td></tr>
+    </tbody>
+  </table></div>
+  <p class="sub" style="margin-top:10px">한 줄에 <code>금주 실적</code> · <code>차주 계획</code> 열을 나란히 두는 양식도 읽습니다.
+  팀원 열이 없으면 파일 이름(<code>업무일지_김민준.xlsx</code>)이나 시트 이름에서 팀원을 짐작합니다.
+  엑셀에서 표를 복사해 붙여 넣어도 됩니다. 표 위에 <code>금주</code>·<code>차주</code>·<code>팀원: 김민준</code> 한 줄을 두면 그 아래 줄에 적용합니다.</p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0">2. 구분하는 방법</h2>
+  <ul style="margin-left:20px">
+    <li><b>완료</b> — 상태에 「완료·종료」가 있거나 진척률이 100% 입니다.</li>
+    <li><b>지연</b> — 기한이 기준일보다 앞서는데 끝나지 않았거나, 지난주 보고나 차주 계획에서 기한이 뒤로 밀렸거나, 상태가 「지연·보류·중단」입니다. 사유를 함께 적습니다.</li>
+    <li><b>신규</b> — 지난주 보고서에 비슷한 업무가 없습니다.</li>
+    <li><b>계속</b> — 그 밖의 업무입니다.</li>
+  </ul>
+  <p>업무명은 띄어쓰기·괄호·「관련/업무」 같은 군더더기를 빼고 글자 쌍이 얼마나 겹치는지로 비교합니다.
+  「울산공장 견학 일정조율」과 「울산 공장견학 일정 조율」은 같은 업무로 봅니다.
+  숫자가 다르면(「10월 실적 집계」와 「11월 실적 집계」) 다른 업무로 봅니다.
+  두 팀원이 같은 업무를 적었으면 한 줄로 통합하고 「통합」 표시를 붙입니다.</p>
+  <p>지난주 보고서에 있었는데 이번 주 일지에 없는 미완료 업무는 따로 모아 확인을 요청합니다.</p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0">3. 보고서와 다음 주</h2>
+  <p>초안은 핵심 추진사항 요약 · 업무별 추진현황 · 일정 변경 · 주요 이슈 · 차주 계획 순서입니다.
+  인쇄하거나 HTML·엑셀로 저장할 수 있습니다.</p>
+  <p>「이 브라우저에 저장」이나 「JSON 파일로 저장」을 누르면 다음 주에 이번 주 결과를 지난주 보고서로 바로 불러옵니다.
+  내보낸 엑셀의 「다음주_지난주용」 시트도 그대로 올릴 수 있습니다.</p>
+  <p>AI 다듬기는 선택입니다. 키가 없어도 규칙으로 만든 요약이 그대로 나옵니다.
+  AI 문장은 「AI 초안 — 검토 필요」로 따로 보이고, 체크해야만 인쇄본에 들어갑니다.</p>
+</div>
+<div class="card">
+  <h2 style="margin-top:0">4. 이번 판에서 하지 않는 것</h2>
+  <ul style="margin-left:20px">
+    <li>공장견학 통합관리 사이트와 견학 문의 챗봇 — 여러 사업장이 함께 쓰는 데이터베이스가 필요합니다.</li>
+    <li>기념품 재고·불출 관리 — 여러 사람이 동시에 입출고를 기록하는 데이터베이스가 필요합니다.</li>
+    <li>사내 그룹웨어·메일에서 업무일지를 자동으로 가져오기 — 내려받은 파일을 올리는 방식입니다.</li>
+  </ul>
+</div>
+</div></main>
+<footer><div class="wrap">생성형 AI 업무자동화 전문가과정 2차수 · 프로젝트 10 · 기획 김수준 · 예제 데이터는 실제 사내 데이터가 아닙니다.</div></footer>
+</body>
+</html>

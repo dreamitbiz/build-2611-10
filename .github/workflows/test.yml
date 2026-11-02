@@ -1,0 +1,20 @@
+name: test
+on:
+  push: { branches: [main] }
+  pull_request:
+  workflow_dispatch:
+permissions: { contents: read }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: '22' }
+      - name: 계산 규칙 테스트
+        run: node test/logic.test.js
+      - name: 화면 연기 테스트
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+          node test/smoke.browser.js
