@@ -20,3 +20,10 @@
 | `CLAUDE.md` | 작업 지시서 + 기획서 원문 |
 
 예제 데이터는 실제 사내 데이터가 아닙니다.
+
+## 기획서 · 버전
+
+- 사이트 「기획서」 페이지: https://aebonlee.github.io/build-2611-10/plan.html — 워드 판 내려받기
+- 워드 판: `docs/기획서/build-2611-10_김수준_주간업무보고자동생성_기획서_v<버전>.docx` (버전마다 남김)
+- 원본: `docs/plan.json` → 생성기 `build-2611-00/tools/plandoc/make_plan.py` 로 워드·그림·plan.html·CHANGELOG.md 를 다시 만든다
+- 버전을 올릴 때: `plan.json` 의 `version` 을 바꾸고 `versions` 맨 앞에 바뀐 점을 적은 뒤 생성기를 다시 돌린다

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>기획서 — 주간업무보고 자동 생성</title>
+<meta name="robots" content="index,follow">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css">
+<style>
+.plan-figs figure{margin:0 0 22px;} .plan-figs img{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff;}
+.plan-figs figcaption{font-size:13px;color:var(--sub);text-align:center;margin-top:6px;}
+.plan td{white-space:normal;} .plan td .btn{min-height:36px;white-space:nowrap;}
+h3{font-size:15px;margin:16px 0 6px;} main ul{margin:0 0 10px 20px;}
+</style>
+</head>
+<body>
+<nav class="topnav" aria-label="주요 메뉴">
+  <div class="topnav-inner">
+    <a class="topnav-brand" href="index.html">주간업무보고 자동 생성 <small>build-2611-10 · 기획 김수준</small></a>
+    <ul class="topnav-links">
+      <li><a href="index.html">도구</a></li>
+      <li><a href="guide.html">사용법</a></li>
+      <li><a href="plan.html" class="active" aria-current="page">기획서</a></li>
+    </ul>
+  </div>
+</nav>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">생성형 AI 업무자동화 전문가과정 · 2차수 · 프로젝트 10 · 기획서 v1.0</div>
+  <h1>주간업무보고 자동 생성 기획서</h1>
+  <p>팀원별 금주·차주 업무일지와 지난주 주간업무보고서를 올리면 업무마다 지난주와 비교해 신규·계속·완료·지연을 나누고, 비슷한 업무를 통합하고, 일정 변경과 주요 이슈를 모아 팀장 보고용 주간업무보고서 초안을 만드는 도구입니다.</p>
+</div></header>
+<main><div class="wrap">
+<div class="card">
+  <h2 style="margin-top:0">기획서 내려받기</h2>
+  <p class="sub">파이프라인 · 아키텍처 · 와이어프레임 · 개발일지가 들어간 워드 문서입니다. 버전마다 따로 남깁니다.</p>
+  <div class="tablewrap plan"><table><thead><tr><th>버전</th><th>날짜</th><th>바뀐 점</th><th>파일</th></tr></thead><tbody><tr><td><b>v1.0</b></td><td>2026-11-02</td><td>첫 판 — 업무일지 취합·지난주 대비 구분·업무 통합·일정 변경·이슈·보고서 초안·엑셀·다음 주용 저장 / 기획서 워드 판·파이프라인·아키텍처·와이어프레임 추가</td><td><a class="btn primary" href="docs/기획서/build-2611-10_김수준_주간업무보고자동생성_기획서_v1.0.docx" download>워드 내려받기</a></td></tr></tbody></table></div>
+</div>
+<div class="card plan">
+  <h2 style="margin-top:0">요구사항과 구현</h2>
+  <div class="tablewrap"><table><thead><tr><th>기획서 요구</th><th>구현</th></tr></thead><tbody><tr><td>팀원별 업무일지 자동 취합</td><td>엑셀 여러 파일·여러 시트·붙여넣은 표(탭·마크다운·CSV), 팀원 열이 없으면 파일·시트 이름에서 짐작</td></tr><tr><td>지난주 보고서와 비교해 변경사항 자동 추출</td><td>업무명 정규화 + 글자쌍 유사도로 지난주 업무와 짝짓기</td></tr><tr><td>업무별 추진현황·일정·주요 이슈 분석</td><td>업무별 표 · 일정 변경 목록(지난주 대비 / 차주 계획 대비) · 이슈 모음</td></tr><tr><td>지연·완료·신규 업무 구분</td><td>규칙 판정 4종(완료·지연·신규·계속), 지연은 사유(기한 경과·일정 변경 +n일·상태) 표시</td></tr><tr><td>중복 업무 통합</td><td>같은 주 유사도 0.75 이상이면 팀원이 달라도 한 줄로, 「통합」 표시</td></tr><tr><td>핵심 추진사항 요약</td><td>규칙 요약 문장(숫자는 데이터에서 셈), AI 다듬기는 선택</td></tr><tr><td>팀장 보고용 초안 자동 생성</td><td>인쇄(A4) · 인쇄용 HTML · 엑셀 7시트</td></tr><tr><td>(추가) 다음 주로 이어 쓰기</td><td>이번 주 결과를 localStorage·JSON·엑셀 「다음주_지난주용」 시트로 저장</td></tr></tbody></table></div>
+</div>
+<div class="card plan-figs"><h2 style="margin-top:0">그림으로 보기</h2><figure><img src="docs/img/pipeline.png" alt="처리 흐름(파이프라인)" loading="lazy"><figcaption>처리 흐름(파이프라인)</figcaption></figure><figure><img src="docs/img/architecture.png" alt="구성(아키텍처)" loading="lazy"><figcaption>구성(아키텍처)</figcaption></figure><figure><img src="docs/img/wireframe-1.png" alt="와이어프레임 — 자료·분석 화면" loading="lazy"><figcaption>와이어프레임 — 자료·분석 화면</figcaption></figure><figure><img src="docs/img/wireframe-2.png" alt="와이어프레임 — 보고서 화면" loading="lazy"><figcaption>와이어프레임 — 보고서 화면</figcaption></figure><figure><img src="docs/img/screen.png" alt="실제 화면(예제 데이터)" loading="lazy"><figcaption>실제 화면(예제 데이터)</figcaption></figure></div>
+<div class="card"><h2 style="margin-top:0">개발일지</h2><h3>2026-11-02 · 첫 판</h3><ul><li>패들릿 build02 김수준 기획 ③을 작업 지시서(CLAUDE.md)로 옮기고 구현</li><li>판정 엔진 report.js — 읽기·정규화·유사도·통합·구분·일정 변경·이슈·초안·내보내기</li><li>화면 — 두 칸 올리기·통계·업무별 표·초안·AI 다듬기(선택)·인쇄·엑셀·저장</li><li>판정 테스트 62 · 화면 테스트 18 통과</li></ul></div>
+</div></main>
+<footer><div class="wrap">생성형 AI 업무자동화 전문가과정 · 2차수 · 프로젝트 10 · 기획 김수준 · <a href="https://aebonlee.github.io/build-2611-00/">2차수 프로젝트 총괄</a></div></footer>
+</body>
+</html>
