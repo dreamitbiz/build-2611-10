@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>기획서 — 주간업무보고 자동 생성</title>
+<title>기획서 — 주간업무보고</title>
 <meta name="robots" content="index,follow">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/style.css">
@@ -17,7 +17,7 @@ h3{font-size:15px;margin:16px 0 6px;} main ul{margin:0 0 10px 20px;}
 <body>
 <nav class="topnav" aria-label="주요 메뉴">
   <div class="topnav-inner">
-    <a class="topnav-brand" href="index.html">주간업무보고 자동 생성 <small>build-2611-10 · 기획 김수준</small></a>
+    <a class="topnav-brand" href="index.html">주간업무보고 <small>build-2611-10 · 기획 김수준</small></a>
     <ul class="topnav-links">
       <li><a href="index.html">도구</a></li>
       <li><a href="guide.html">사용법</a></li>
@@ -26,23 +26,23 @@ h3{font-size:15px;margin:16px 0 6px;} main ul{margin:0 0 10px 20px;}
   </div>
 </nav>
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">생성형 AI 업무자동화 전문가과정 · 2차수 · 프로젝트 10 · 기획서 v1.1</div>
-  <h1>주간업무보고 자동 생성 기획서</h1>
-  <p>팀원별 금주·차주 업무일지와 지난주 주간업무보고서를 올리면 업무마다 지난주와 비교해 신규·계속·완료·지연을 나누고, 비슷한 업무를 통합하고, 복리후생/총무 · 사회공헌/의전 · 자산 · 비상계획 4개 업무 분야로 자동 분류해 전체 요약 → 분야별 금주 실적·차주 계획 → 종합 관리사항 순서의 팀장 보고용 주간업무보고서를 만드는 도구입니다.</p>
+  <div class="eyebrow">생성형 AI 업무자동화 전문가과정 · 2차수 · 프로젝트 10 · 기획서 v2.0</div>
+  <h1>주간업무보고 기획서</h1>
+  <p>팀원들의 엑셀 주간업무보고를 올리면 날짜 · 주요내용 · 마감일 · 세부내용을 원문 그대로 취합해 금주 · 차주로 나누고, 진행 · 완료 · 지연과 의사결정 필요 항목을 대시보드로 보여 주는 심플한 업무 현황 도구입니다. 메뉴는 네 개이고 자료는 브라우저에만 저장됩니다.</p>
 </div></header>
 <main><div class="wrap">
 <div class="card">
   <h2 style="margin-top:0">기획서 내려받기</h2>
   <p class="sub">파이프라인 · 아키텍처 · 와이어프레임 · 개발일지가 들어간 워드 문서입니다. 버전마다 따로 남깁니다.</p>
-  <div class="tablewrap plan"><table><thead><tr><th>버전</th><th>날짜</th><th>바뀐 점</th><th>파일</th></tr></thead><tbody><tr><td><b>v1.1</b></td><td>2026-11-03</td><td>개편 요청(게시물 4128625179) — 보고서 최상위 분류를 팀원 → 업무 분야 4개(복리후생/총무 · 사회공헌/의전 · 자산 · 비상계획, 고정 순서)로 / 분야 자동 분류(낱말 표 점수, 비슷하면 「분류 확인 필요」) · 화면에서 고치면 localStorage·JSON 저장 → 다음 주에도 같은 업무명이면 먼저 씀 · 일지 분야 열·지난주 분야도 읽음 / 보고서 Ⅰ 전체 업무 요약 → Ⅱ 분야별 금주 추진실적/차주 추진계획(8열, 없으면 「해당 기간 업무 없음」) → Ⅲ 종합 관리사항 6항목 · 인쇄 A4 분야 띠 유지 / 화면: 전체 요약 상단, 분야 접기·펼치기, 금주/차주 색 구분, 기한 경과 강조, 팀장 확인 영역 · 엑셀 분야 열 + 분야별 시트(7 → 14장) / 예제를 4개 분야 + 확인 필요 2건으로 다시 만듦 · 테스트 판정 62→139 · 화면 18→39</td><td><a class="btn primary" href="docs/기획서/build-2611-10_김수준_주간업무보고자동생성_기획서_v1.1.docx" download>워드 내려받기</a></td></tr><tr><td><b>v1.0</b></td><td>2026-11-02</td><td>첫 판 — 업무일지 취합·지난주 대비 구분·업무 통합·일정 변경·이슈·보고서 초안·엑셀·다음 주용 저장 / 기획서 워드 판·파이프라인·아키텍처·와이어프레임 추가</td><td><a class="btn primary" href="docs/기획서/build-2611-10_김수준_주간업무보고자동생성_기획서_v1.0.docx" download>워드 내려받기</a></td></tr></tbody></table></div>
+  <div class="tablewrap plan"><table><thead><tr><th>버전</th><th>날짜</th><th>바뀐 점</th><th>파일</th></tr></thead><tbody><tr><td><b>v1.1</b></td><td>2026-11-03</td><td>(17번으로 옮김) 보고서 최상위 분류를 업무 분야 4개로 개편</td><td><a class="btn primary" href="docs/기획서/build-2611-10_김수준_주간업무보고자동생성_기획서_v1.1.docx" download>워드 내려받기</a></td></tr><tr><td><b>v1.0</b></td><td>2026-11-02</td><td>(17번으로 옮김) 첫 판 — 업무일지와 지난주 보고서 비교</td><td><a class="btn primary" href="docs/기획서/build-2611-10_김수준_주간업무보고자동생성_기획서_v1.0.docx" download>워드 내려받기</a></td></tr><tr><td><b>v2.0</b></td><td>2026-11-12</td><td>심플형으로 다시 만듦 — 메뉴 4개(대시보드 · 주간업무 현황 · 엑셀 업로드 · 보고서 및 이력) / 엑셀 4개 항목 원문 추출 · 미리보기 · 최종 등록, 중복 의심 확인 / 금주 · 차주 좌우 두 칸, 세부내용 펼치기, 의사결정 필요 항목 / v1.1(지난주 비교 · 분야별 보고서)은 17번으로 옮김 / 규칙 테스트 36 · 화면 테스트 47</td><td><a class="btn primary" href="docs/기획서/build-2611-10_김수준_주간업무보고_기획서_v2.0.docx" download>워드 내려받기</a></td></tr></tbody></table></div>
 </div>
 <div class="card plan">
   <h2 style="margin-top:0">요구사항과 구현</h2>
-  <div class="tablewrap"><table><thead><tr><th>기획서 요구</th><th>구현</th></tr></thead><tbody><tr><td>팀원별 업무일지 자동 취합</td><td>엑셀 여러 파일·여러 시트·붙여넣은 표(탭·마크다운·CSV), 팀원 열이 없으면 파일·시트 이름에서 짐작</td></tr><tr><td>지난주 보고서와 비교해 변경사항 자동 추출</td><td>업무명 정규화 + 글자쌍 유사도로 지난주 업무와 짝짓기</td></tr><tr><td>업무별 추진현황·일정·주요 이슈 분석</td><td>업무별 표 · 일정 변경 목록(지난주 대비 / 차주 계획 대비) · 이슈 모음</td></tr><tr><td>지연·완료·신규 업무 구분</td><td>규칙 판정 4종(완료·지연·신규·계속), 지연은 사유(기한 경과·일정 변경 +n일·상태) 표시</td></tr><tr><td>중복 업무 통합</td><td>같은 주 유사도 0.75 이상이면 팀원이 달라도 한 줄로, 「통합」 표시</td></tr><tr><td>핵심 추진사항 요약</td><td>규칙 요약 문장(숫자는 데이터에서 셈), AI 다듬기는 선택</td></tr><tr><td>팀장 보고용 초안 자동 생성</td><td>인쇄(A4) · 인쇄용 HTML · 엑셀 7시트</td></tr><tr><td>(추가) 다음 주로 이어 쓰기</td><td>이번 주 결과를 localStorage·JSON·엑셀 「다음주_지난주용」 시트로 저장</td></tr><tr><td>(v1.1) 모든 업무를 4개 업무 분야로 분류</td><td>원문 3절의 세부 항목 낱말 표(FIELDS)로 업무명 3점·추진현황/이슈/목적 1점 점수, 0점이거나 2위와 2점 미만 차이면 「분류 확인 필요」</td></tr><tr><td>(v1.1) 분류가 모호하면 담당자가 수정</td><td>업무명 아래 분야 고르기 → localStorage·저장 JSON 에 남겨 다음 주에도 같은 업무명이면 먼저 씀. 우선순위 고친 값 → 일지 분야 열 → 지난주 분야 → 자동</td></tr><tr><td>(v1.1) Ⅰ 전체 요약 → Ⅱ 분야별 → Ⅲ 종합 관리사항</td><td>byField · decisions · management. 분야마다 금주 추진실적/차주 추진계획 표(구분·업무명·담당자·추진현황·기한·상태·전주 대비 변경·주요 이슈), 없으면 「해당 기간 업무 없음」</td></tr><tr><td>(v1.1) 중복 집계 없음 · 분류와 상태 판정 분리</td><td>금주 업무와 이어지는 차주 계획은 같은 분야(linked). 구분 판정식은 분야를 보지 않음 — 테스트로 고정</td></tr><tr><td>(v1.1) 화면 UI/UX · 인쇄</td><td>전체 요약 상단, 분야 4개 고정 순서 접기·펼치기, 금주/차주 색 구분, 기한 경과 강조, 이슈·팀장 확인 별도 영역, 인쇄 A4 에서 분야 띠·표 머리글 반복</td></tr><tr><td>(v1.1) 엑셀</td><td>업무별현황·차주계획에 분야 열, 전체요약·분야별 5장·종합관리 시트 추가(7 → 14장)</td></tr></tbody></table></div>
+  <div class="tablewrap"><table><thead><tr><th>기획서 요구</th><th>구현</th></tr></thead><tbody><tr><td>디자인 — 네이비 사이드바 · 카드형 · 작은 글씨 · 장식 없음</td><td>기획자 시제품의 색(네이비 #1e2a4a · 블루그레이 배경)과 배치를 따른 css/weekly.css. 외부 글꼴 CDN 없이 Pretendard → Noto Sans KR → 시스템 글꼴 순</td></tr><tr><td>왼쪽 메뉴 4개</td><td>대시보드 · 주간업무 현황 · 엑셀 업로드 · 보고서 및 이력. 사용법 · 기획서 · 샘플 삭제는 사이드바 아래 작은 링크</td></tr><tr><td>대시보드 — 현황 카드 4개 · 주요 업무 · 의사결정</td><td>금주 전체 · 진행 · 완료 · 지연 자동 집계, 금주 중요 6건(지연 → 결정 필요 → 마감순) · 차주 예정 · 담당자별 상태, 의사결정 표(검토 완료는 기본 숨김)</td></tr><tr><td>주간업무 현황 — 금주 · 차주 좌우, 따로 스크롤</td><td>같은 너비 두 칸(.cols), 칸마다 overflow:auto. 상단 필터(담당자 · 분야 · 상태), 이전 주 · 다음 주 이동</td></tr><tr><td>세부내용 접힘 · 펼치기(업무마다 독립)</td><td>업무 행을 누르면 그 업무만 펼침, 원문은 pre-wrap 으로 줄바꿈 유지. 펼친 자리에서 상태 · 분야 변경, 수정 · 삭제(한 번 더 확인)</td></tr><tr><td>업무 등록 · 수정 · 삭제</td><td>현황 화면 위쪽 입력 카드. 같은 주 · 담당자 · 주요내용이 겹치면 한 번 더 확인</td></tr><tr><td>엑셀 업로드 — 4개 항목 추출</td><td>SheetJS(동봉)로 XLSX · XLS 여러 파일 · 여러 시트. 머리글 이름으로 열 식별(순서 무관), 원문 그대로(공백 · 줄바꿈 유지), 빈 셀은 빈 값</td></tr><tr><td>STEP 01~04 · 등록 전 미반영</td><td>올리기 → 추출 → 미리보기(담당자 · 날짜 · 내용 수정, 등록 안 함 체크) → 최종 등록. 등록 단추 전에는 저장하지 않음</td></tr><tr><td>담당자는 파일명 또는 사용자 선택</td><td>파일 이름의 한글 2~4자 낱말에서 후보(흔한 낱말 제외), 없으면 비워 두고 입력해야 등록 가능</td></tr><tr><td>중복 의심 확인</td><td>같은 주 + 담당자 + 주요내용(띄어쓰기 무시)이 같으면 표시, 기본 「등록 안 함」 — 풀면 등록</td></tr><tr><td>금주 · 차주 자동 배치, 엑셀에 없는 항목은 미분류</td><td>날짜가 속한 주(월요일 시작)로 배치, 분야 · 상태 · 의사결정은 비워 두고 현황 화면에서 지정</td></tr><tr><td>보고서 및 이력</td><td>주차별 보고서(분야별 묶음, 인쇄 · 엑셀), 담당자별 업무 이력, 상태 변경 · 수정 · 삭제 이력, 엑셀 업로드 이력, 검색</td></tr><tr><td>지연 표시 · 새로고침 후 유지 · 샘플 구분</td><td>지연은 저장하지 않고 마감일로 계산. localStorage 저장, 백업 JSON. 샘플은 is_sample 로 표시하고 한 번에 삭제</td></tr><tr><td>추후 Supabase 연동 가능한 데이터 구조</td><td>tasks · logs 두 표 모양(납작한 칸)으로 저장 — 기획자 시제품의 칸 이름과 맞춤</td></tr></tbody></table></div>
 </div>
-<div class="card plan-figs"><h2 style="margin-top:0">그림으로 보기</h2><figure><img src="docs/img/pipeline.png" alt="처리 흐름(파이프라인)" loading="lazy"><figcaption>처리 흐름(파이프라인)</figcaption></figure><figure><img src="docs/img/architecture.png" alt="구성(아키텍처)" loading="lazy"><figcaption>구성(아키텍처)</figcaption></figure><figure><img src="docs/img/wireframe-1.png" alt="와이어프레임 — 팀장 보고서 화면(v1.1)" loading="lazy"><figcaption>와이어프레임 — 팀장 보고서 화면(v1.1)</figcaption></figure><figure><img src="docs/img/wireframe-2.png" alt="와이어프레임 — 상세 분석 · 저장 화면" loading="lazy"><figcaption>와이어프레임 — 상세 분석 · 저장 화면</figcaption></figure><figure><img src="docs/img/screen.png" alt="실제 화면(예제 데이터)" loading="lazy"><figcaption>실제 화면(예제 데이터)</figcaption></figure></div>
-<div class="card"><h2 style="margin-top:0">개발일지</h2><h3>2026-11-03 · v1.1 분야별 팀장 보고서</h3><ul><li>패들릿 게시물 4128625179 개편 요청 1~8절을 CLAUDE.md §2 v1.1 표에 대응</li><li>report.js — FIELDS 낱말 표 · classifyText/resolveField · byField/decisions/management · 분야 표·Ⅰ Ⅱ Ⅲ 인쇄 · 분야 시트 · 저장 JSON v2(fields)</li><li>app.js — 팀장 보고서 영역(요약·분야 details·종합 관리) · 분야 고르기(저장·재판정) · 상세 분석 표에 분야 열</li><li>판정 테스트 139 · 화면 테스트 39 통과, 되돌려 확인 9가지</li></ul><h3>2026-11-02 · 첫 판</h3><ul><li>패들릿 build02 김수준 기획 ③을 작업 지시서(CLAUDE.md)로 옮기고 구현</li><li>판정 엔진 report.js — 읽기·정규화·유사도·통합·구분·일정 변경·이슈·초안·내보내기</li><li>화면 — 두 칸 올리기·통계·업무별 표·초안·AI 다듬기(선택)·인쇄·엑셀·저장</li><li>판정 테스트 62 · 화면 테스트 18 통과</li></ul></div>
+<div class="card plan-figs"><h2 style="margin-top:0">그림으로 보기</h2><figure><img src="docs/img/pipeline.png" alt="처리 흐름(파이프라인)" loading="lazy"><figcaption>처리 흐름(파이프라인)</figcaption></figure><figure><img src="docs/img/architecture.png" alt="구성(아키텍처)" loading="lazy"><figcaption>구성(아키텍처)</figcaption></figure><figure><img src="docs/img/wireframe-1.png" alt="와이어프레임 — 대시보드" loading="lazy"><figcaption>와이어프레임 — 대시보드</figcaption></figure><figure><img src="docs/img/wireframe-2.png" alt="와이어프레임 — 주간업무 현황" loading="lazy"><figcaption>와이어프레임 — 주간업무 현황</figcaption></figure><figure><img src="docs/img/screen.png" alt="실제 화면(예제 데이터)" loading="lazy"><figcaption>실제 화면(예제 데이터)</figcaption></figure></div>
+<div class="card"><h2 style="margin-top:0">개발일지</h2><h3>2026-11-12 · v2.0 심플형</h3><ul><li>패들릿 10번 섹션의 [수정요청](심플형 프롬프트 + 기획자 시제품 HTML) 확인</li><li>애본님 지시대로 기존 v1.1 을 build-2611-17 로 옮겨 배포(내용 그대로, 표시 번호 · 주소만 변경)</li><li>기획자 시제품의 색 · 배치 · 칸 이름(tasks · logs)을 따르되 엔진을 따로 떼어 테스트로 고정하고 외부 CDN(글꼴 · 엑셀 라이브러리)을 없앰</li><li>시제품과 다르게 한 것: 상태 「미지정」을 없애고 진행으로 셈(요청: 상태는 3가지), 중복 의심은 기본 「등록 안 함」, 읽지 못한 날짜는 원문 표시</li><li>규칙 36 · 화면 47 통과, 엔진을 일부러 깨뜨려 실패하는지 확인</li></ul></div>
 </div></main>
-<footer><div class="wrap">생성형 AI 업무자동화 전문가과정 · 2차수 · 프로젝트 10 · 기획 김수준 · <a href="https://aebonlee.github.io/build-2611-00/">2차수 프로젝트 총괄</a></div></footer>
+<footer><div class="wrap">생성형 AI 업무자동화 전문가과정 · 2차수 · 프로젝트 10 · 기획 김수준 · <a href="https://build-2611-00.jobability.co.kr/">2차수 프로젝트 총괄</a></div></footer>
 </body>
 </html>
